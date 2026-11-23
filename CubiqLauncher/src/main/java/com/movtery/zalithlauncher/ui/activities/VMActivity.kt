@@ -716,12 +716,14 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             if (source and InputDevice.SOURCE_MOUSE_RELATIVE == InputDevice.SOURCE_MOUSE_RELATIVE ||
                 source and InputDevice.SOURCE_MOUSE == InputDevice.SOURCE_MOUSE) {
 
-                if (event.keyCode == KeyEvent.KEYCODE_BACK) {
-                    //一些系统会将鼠标右键当成KEYCODE_BACK来处理，需要在这里进行拦截
-                    //然后发送真实的鼠标右键
-                    withHandler { sendMouseRight(isPressed) }
-                    return false
-                }
+if (event.keyCode == KeyEvent.KEYCODE_BACK) {
+    CallbackBridge.sendMouseButton(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_4.toInt(), isPressed)
+    return true
+}
+if (event.keyCode == KeyEvent.KEYCODE_FORWARD) {
+    CallbackBridge.sendMouseButton(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_5.toInt(), isPressed)
+    return true
+}
             }
         }
         withHandler {
