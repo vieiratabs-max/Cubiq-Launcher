@@ -174,7 +174,13 @@ fun DownloadScreen(
             ) {
                 com.movtery.zalithlauncher.ui.components.MinecraftButton(
                     onClick = {
-                        backScreenViewModel.mainScreen.navigateTo(NormalNavKey.LauncherMain)
+                        val currentTab = key.backStack.lastOrNull()
+                        val tabStack = (currentTab as? com.movtery.zalithlauncher.ui.screens.BackStackNavKey<*>)?.backStack
+                        if (tabStack != null && tabStack.size > 1) {
+                            onBack(key.backStack)
+                        } else {
+                            backScreenViewModel.mainScreen.navigateTo(NormalNavKey.LauncherMain)
+                        }
                     },
                     style = com.movtery.zalithlauncher.ui.components.MinecraftButtonStyle.STONE,
                     text = "< BACK",
