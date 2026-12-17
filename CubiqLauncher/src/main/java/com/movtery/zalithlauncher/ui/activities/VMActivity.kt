@@ -1461,7 +1461,14 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
 
         if (!vmViewModel.keyHandle) return super.dispatchKeyEvent(event)
-
+        if (event.keyCode == KeyEvent.KEYCODE_FORWARD &&
+            (event.source and InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE) {
+            CallbackBridge.sendMouseButton(
+                LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_5.toInt(),
+                event.action == KeyEvent.ACTION_DOWN
+            )
+            return true
+        }
         if (isZl1GameMode) {
             val controller = zl1Controller
             if (controller != null) {
