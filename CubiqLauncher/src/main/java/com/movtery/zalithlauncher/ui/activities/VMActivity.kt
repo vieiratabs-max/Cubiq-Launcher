@@ -1553,7 +1553,10 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                     return false
 
                 }
-
+if (event.keyCode == KeyEvent.KEYCODE_FORWARD) {
+    CallbackBridge.sendMouseButton(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_5.toInt(), isPressed)
+    return true
+}
             }
 
         }
