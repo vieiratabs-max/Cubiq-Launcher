@@ -1478,7 +1478,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         }
         if (!vmViewModel.keyHandle) return super.dispatchKeyEvent(event)
         if (event.keyCode == KeyEvent.KEYCODE_FORWARD &&
-            (event.source and InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE) {
+                        ((event.source and InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE ||
+             (event.source and InputDevice.SOURCE_MOUSE_RELATIVE) == InputDevice.SOURCE_MOUSE_RELATIVE)) {
             CallbackBridge.sendMouseButton(
                 LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_5.toInt(),
                 event.action == KeyEvent.ACTION_DOWN
