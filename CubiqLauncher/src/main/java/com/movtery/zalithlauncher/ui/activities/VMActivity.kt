@@ -1457,25 +1457,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         return super.dispatchTrackballEvent(event)
 
     }
-    override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean {
-        if (ev.actionMasked == MotionEvent.ACTION_BUTTON_PRESS &&
-            (ev.buttonState and (MotionEvent.BUTTON_BACK or MotionEvent.BUTTON_FORWARD)) != 0) {
-            android.widget.Toast.makeText(
-                this,
-                "MOTION buttons=${ev.buttonState} actionButton=${ev.actionButton}",
-                android.widget.Toast.LENGTH_SHORT
-            ).show()
-        }
-        return super.dispatchGenericMotionEvent(ev)
-    }
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (event.keyCode == KeyEvent.KEYCODE_FORWARD || event.keyCode == KeyEvent.KEYCODE_BACK) {
-            android.widget.Toast.makeText(
-                this,
-                "KEY key=${event.keyCode} src=0x${Integer.toHexString(event.source)} act=${event.action}",
-                android.widget.Toast.LENGTH_SHORT
-            ).show()
-        }
+     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    
         if (!vmViewModel.keyHandle) return super.dispatchKeyEvent(event)
         if (event.keyCode == KeyEvent.KEYCODE_FORWARD &&
                         ((event.source and InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE ||
